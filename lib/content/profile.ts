@@ -42,6 +42,13 @@ export const pages = {
   },
 } satisfies Record<string, PageContent>
 
+export const homeWorkDescription: string = "Case studies in retrieval, applied ML, and GenAI tooling."
+
+export const resumeDocument: { pdf: string; downloadName: string } = {
+  pdf: "/krishna_resume.pdf",
+  downloadName: "Krishna_H_Resume.pdf",
+}
+
 export const aboutBio: readonly string[] = [
   "I’m an AI Engineer at Tatvaops in Bengaluru. I started there as a GenAI intern and now build and deploy AI systems for logistics, quotation analysis, and property recommendations.",
   "My work spans retrieval-augmented generation, vision, and applied ML. I use this portfolio to document the architecture, evaluation, and limits of my projects.",

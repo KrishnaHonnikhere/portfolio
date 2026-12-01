@@ -1,9 +1,9 @@
 import Link from "next/link"
 import { PageIntro } from "@/components/content"
 import { credentials } from "@/lib/content/credentials"
-import { pages } from "@/lib/content/profile"
+import { pageMetadata, sitePages } from "@/lib/metadata"
 
-export const metadata = pages.certifications
+export const metadata = pageMetadata(sitePages.certifications)
 
 export default function CertificationsPage() {
   const featured = credentials.filter(({ category }) => category === "Specialization" || category === "Professional certification")
@@ -12,7 +12,7 @@ export default function CertificationsPage() {
 
   return (
     <div className="shell page-content">
-      <PageIntro title="Certifications" description="Credentials in retrieval-augmented generation and cloud GenAI, plus related training." />
+      <PageIntro title="Certifications" description={sitePages.certifications.description} />
       <section className="reading-section">
         <h2>Featured credentials</h2>
         <div className="credential-grid">

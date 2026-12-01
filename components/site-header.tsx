@@ -8,12 +8,12 @@ export function SiteHeader() {
       <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <div className="shell header-inner">
-          <Link className="wordmark" href="/">{profile.name}</Link>
+          <Link prefetch={false} className="wordmark" href="/">{profile.name}</Link>
           <nav className="site-nav" aria-label="Main navigation">
-            <Link href="/#work">Work</Link>
-            <Link href="/about">About</Link>
-            <Link href="/notes">Writing</Link>
-            <Link href="/resume">Résumé</Link>
+            <Link prefetch={false} href="/#work">Work</Link>
+            <Link prefetch={false} href="/about">About</Link>
+            <Link prefetch={false} href="/notes">Writing</Link>
+            <Link prefetch={false} href="/resume">Résumé</Link>
           </nav>
           <ThemeSwitch />
         </div>

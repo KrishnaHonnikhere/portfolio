@@ -6,7 +6,7 @@ import { Tags } from "./content"
 export function ProjectCard({ project }: { project: ProjectSummary }) {
   return (
     <article className="project-card">
-      <Link className="project-link" href={`/projects/${project.slug}`} aria-label={`Read the ${project.title} case study`}>
+      <Link prefetch={false} className="project-link" href={`/projects/${project.slug}`} aria-label={`Read the ${project.title} case study`}>
         <div className="project-image">
           <Image
             src={project.image.src}

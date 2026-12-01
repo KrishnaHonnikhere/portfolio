@@ -1,9 +1,9 @@
 import Link from "next/link"
 import { PageIntro } from "@/components/content"
-import { pages } from "@/lib/content/profile"
 import { research, researchDocument } from "@/lib/content/writing"
+import { pageMetadata, sitePages } from "@/lib/metadata"
 
-export const metadata = pages.research
+export const metadata = pageMetadata(sitePages.research)
 
 export default function ResearchPage() {
   return (

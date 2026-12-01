@@ -1,9 +1,10 @@
 import Link from "next/link"
 import { PageIntro } from "@/components/content"
 import { EducationDetails } from "@/components/experience"
-import { aboutBio, pages, profile } from "@/lib/content/profile"
+import { aboutBio, profile } from "@/lib/content/profile"
+import { pageMetadata, sitePages } from "@/lib/metadata"
 
-export const metadata = pages.about
+export const metadata = pageMetadata(sitePages.about)
 
 export default function AboutPage() {
   return (

@@ -4,6 +4,7 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { PageIntro } from "@/components/content"
 import { credentials, getCredential } from "@/lib/content/credentials"
+import { credentialPage, pageMetadata } from "@/lib/metadata"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const credential = getCredential((await params).slug)
   if (!credential) notFound()
-  return { title: credential.title, description: credential.description }
+  return pageMetadata(credentialPage(credential))
 }
 
 export default async function CertificationPage({ params }: Props) {
@@ -35,7 +36,9 @@ export default async function CertificationPage({ params }: Props) {
         <Image
           {...credential.image}
           alt={`${credential.title} certificate issued to Krishna H`}
-          sizes="(min-width: 54rem) 800px, calc(100vw - 3rem)"
+          sizes="(min-width: 53rem) 758px, calc(94vw - 3rem)"
+          loading="eager"
+          fetchPriority="high"
         />
       </figure>
     </div>

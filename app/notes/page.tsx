@@ -1,13 +1,13 @@
 import { PageIntro, WritingList } from "@/components/content"
-import { pages } from "@/lib/content/profile"
 import { notes, research } from "@/lib/content/writing"
+import { pageMetadata, sitePages } from "@/lib/metadata"
 
-export const metadata = pages.notes
+export const metadata = pageMetadata(sitePages.notes)
 
 export default function NotesPage() {
   return (
     <div className="reading-shell page-content">
-      <PageIntro title="Writing" description="Technical notes on retrieval, agents, and applied machine learning." />
+      <PageIntro title="Writing" description={sitePages.notes.description} />
       <section className="reading-section">
         <h2>Articles</h2>
         <WritingList entries={notes} />

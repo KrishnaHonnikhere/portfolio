@@ -17,7 +17,7 @@
   --todo-surface: #fff2dc;
   --footer: #19382b;
   --footer-ink: #f1f7ee;
-  --font-sans: "Geist Variable", system-ui, sans-serif;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
@@ -158,7 +158,7 @@ main:focus { outline: none; }
   max-width: 15ch;
   font-size: clamp(3.2rem, 6.35vw, 5.65rem);
   line-height: 0.98;
-  letter-spacing: -0.078em;
+  letter-spacing: -0.065em;
   font-weight: 680;
 }
 .hero-lede {
@@ -351,7 +351,7 @@ main:focus { outline: none; }
   border: 1px solid var(--line);
   border-radius: 0.65rem;
 }
-.credential-image img { margin-inline: auto; max-height: 52rem; width: auto; height: auto; }
+.credential-image img { display: block; width: 100%; height: auto; }
 
 .resume-subtitle { font-weight: 650; margin-top: 0.65rem; }
 .resume-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; margin-top: 0.65rem; }

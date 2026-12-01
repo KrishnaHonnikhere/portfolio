@@ -28,7 +28,7 @@ export const research: WritingEntry = {
   link: { label: "Read research summary", href: "/research" },
 }
 
-export const researchDocument = {
+export const researchDocument: { pdf: string; summary: readonly string[] } = {
   pdf: "/research_paper.pdf",
   summary: [
     "The paper explores a prototype for artists and other image owners concerned about unauthorized training on their work. It combines image perturbation and watermarking with storage and ownership records.",

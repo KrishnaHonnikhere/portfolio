@@ -5,6 +5,7 @@ import { ArchitectureDiagram } from "@/components/architecture-diagram"
 import { ContentTodo, Evidence, PageIntro, Tags } from "@/components/content"
 import { getProject } from "@/lib/content/case-studies"
 import { projects } from "@/lib/content/projects"
+import { projectPage, pageMetadata } from "@/lib/metadata"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -27,7 +28,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = getProject((await params).slug)
   if (!project) notFound()
-  return { title: project.title, description: project.description }
+  return pageMetadata(projectPage(project))
 }
 
 export default async function ProjectCaseStudy({ params }: Props) {

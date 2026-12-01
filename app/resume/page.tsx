@@ -1,10 +1,11 @@
 import Link from "next/link"
 import { EducationDetails, ExperienceDetails, SkillsGrid } from "@/components/experience"
 import { credentials } from "@/lib/content/credentials"
-import { pages, profile } from "@/lib/content/profile"
+import { profile, resumeDocument } from "@/lib/content/profile"
 import { projects } from "@/lib/content/projects"
+import { pageMetadata, sitePages } from "@/lib/metadata"
 
-export const metadata = pages.resume
+export const metadata = pageMetadata(sitePages.resume)
 
 export default function ResumePage() {
   const featuredCredentials = credentials.filter(({ category }) => category === "Specialization" || category === "Professional certification")
@@ -21,7 +22,7 @@ export default function ResumePage() {
           {profile.links.map(({ label, href }) => <li key={label}><a href={href}>{label}</a></li>)}
         </ul>
         <div className="actions print-hide">
-          <a className="button button-primary" href="/krishna_resume.pdf" download="Krishna_H_Resume.pdf">Download PDF</a>
+          <a className="button button-primary" href={resumeDocument.pdf} download={resumeDocument.downloadName}>Download PDF</a>
         </div>
       </header>
       <section className="reading-section">
