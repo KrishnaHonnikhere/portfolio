@@ -1,0 +1,152 @@
+import { projects } from "./projects"
+import type { CaseStudy, ProjectSlug } from "./types"
+
+const sentioRepo = "https://github.com/KrishnaHonnikhere/sentiobot-rag-assistant"
+const procurementRepo = "https://github.com/KrishnaHonnikhere/AI-Procurement-Price-Intelligence-Platform"
+const ociRepo = "https://github.com/KrishnaHonnikhere/oci-prompt-playground"
+const mirageRepo = "https://github.com/KrishnaHonnikhere/Mirage"
+
+export const caseStudies: Readonly<Record<ProjectSlug, CaseStudy>> = {
+  "sentio-bot": {
+    problem: [
+      "Sentio Bot is a prototype support assistant for people troubleshooting devices or looking up warranty and setup details. Technical manuals are hard to search conversationally, especially when a relevant table or procedure spans several paragraphs.",
+    ],
+    architecture: {
+      description: "Offline ingestion splits manuals by Markdown headings, stores the full sections on disk, and indexes their generated summaries. At question time, the assistant searches the summaries and supplies the matching full sections to the answer model.",
+      flows: [
+        { label: "Offline indexing", steps: ["Manuals and policies", "Heading-based sections", "Generated summaries", "ChromaDB index"] },
+        { label: "Question handling", steps: ["Question and chat history", "Rewrite and expand query", "BM25 + vector search", "Full section → answer model"] },
+      ],
+    },
+    decisions: [
+      { label: "Preserve source sections", text: "Fixed-length chunks split some procedures and tables. Splitting on document headings and fetching the full parent section preserved the context needed to answer." },
+      { label: "Combine keyword and vector search", text: "Vector-only retrieval sometimes ranked general prose ahead of specific technical facts. BM25 adds an exact-term signal. Query expansion adds model calls at request time." },
+      { label: "Make ingest repeatable", text: "Deterministic document IDs and persistent stores replaced random IDs and an in-memory store, keeping summaries linked to the source across runs." },
+    ],
+    evaluation: {
+      dataset: { text: "The public retrieval notebook lists six smoke-test questions covering setup, troubleshooting, warranty, and product specifications.", todo: "Add the benchmark query count, sources, and relevance labels for the reported retrieval result." },
+      metrics: { text: "Hit@k is the share of queries with at least one labeled relevant result in the first k returns. Answer correctness and faithfulness require separate checks." },
+      method: { text: "The notebook retrieves and displays the top five Chroma results for manual inspection.", todo: "Confirm benchmark k, hit criteria, retriever configuration, and the labels or rubric for answer accuracy and hallucinations." },
+      results: { todo: "Provide the run or labeled results behind the earlier 98% retrieval hit-rate claim and distinguish it from the smoke test. Verify the prior résumé’s accuracy and hallucination figures before reusing them." },
+      evidence: [{ label: "Public retrieval notebook", href: `${sentioRepo}/blob/main/notebooks/retrieval-testing.ipynb` }],
+    },
+    outcome: { text: "The prototype can retrieve technical documentation and answer follow-up questions with the retrieved sections as context." },
+    limitations: { text: "The initial retrieval setup lost context where it split structured content and surfaced irrelevant passages for detailed queries. The documented pipeline is text-only, so diagrams in manuals remain a gap.", todo: "Add a failure example and how often it occurred with the final retriever." },
+    next: [
+      "Create a labeled question set and compare vector-only, hybrid, and hybrid-plus-query-expansion retrieval.",
+      "Score answer faithfulness separately and highlight the source passage supporting each answer.",
+    ],
+    links: [
+      { label: "Code", href: sentioRepo },
+      { label: "Related write-up", href: "https://nexora-sentiobot.hashnode.dev/the-agentic-gauntlet-from-amnesia-to-autonomy-in-llm-chatbots" },
+    ],
+    linksTodo: "Add a working public demo URL. The previous demo returned 404.",
+  },
+  "procurement-price-intelligence": {
+    problem: [
+      "The dashboard gives procurement users a unit-price estimate from order details and a separate view of current market context. It gives a buyer a starting point for exploring an estimate before seeking a supplier quote.",
+    ],
+    architecture: {
+      description: "The Next.js dashboard calls a FastAPI backend. One endpoint runs the trained price model. Another retrieves weather, news, and finance context over MCP and sends it to Groq for suggestions. Supabase supports authentication and prediction history.",
+      flows: [
+        { label: "Unit-price estimate", steps: ["Order details", "FastAPI prediction route", "Random Forest pipeline", "Estimated unit price"] },
+        { label: "Market suggestions", steps: ["Request for guidance", "MCP market context", "Groq generation", "Suggestions in dashboard"] },
+      ],
+    },
+    decisions: [
+      { label: "Compare Random Forest and XGBoost", text: "The training script tunes both regressors and selects by original-scale RMSE. The published prediction plot identifies Random Forest as the selected model." },
+      { label: "Keep generation out of price inference", text: "The regression model returns the number. A separate request supplies market context to the language model, so a generated suggestion cannot alter the prediction." },
+    ],
+    evaluation: {
+      dataset: { text: "The public Superstore Sales CSV contains 8,399 rows. The committed evaluation export contains 1,680 predictions.", todo: "Document the original dataset provenance and what usage or redistribution terms apply." },
+      metrics: { text: "RMSE measures prediction error in the dataset’s original price units. R² compares squared error with a constant prediction equal to the evaluation set’s mean." },
+      method: { text: "The script uses a random 80/20 train-test split, tunes on the training split with five-fold cross-validation, and evaluates back-transformed unit prices after target clipping. It also uses the held-out RMSE to select the regressor." },
+      results: { text: "Recomputing from the committed prediction export gives R² 0.852 and RMSE 26.38 price units across 1,680 rows. These are results for that export." },
+      evidence: [
+        { label: "Training script", href: `${procurementRepo}/blob/main/backend/ml/train_model.py` },
+        { label: "Prediction export", href: `${procurementRepo}/blob/main/data/test_predictions.csv` },
+        { label: "Actual vs. predicted plot", href: `${procurementRepo}/blob/main/notebooks/actual_vs_predicted.png` },
+      ],
+    },
+    outcome: { text: "The public frontend exposes the prediction workflow and market guidance as separate actions." },
+    limitations: { text: "The same held-out split informed model selection and the reported results. Some preprocessing statistics are computed before the split. The random split and capped target leave performance on future orders and unusually expensive items unmeasured.", todo: "Add an example of a prediction miss or a documented deployment failure and its resolution." },
+    next: [
+      "Fit all preprocessing on training folds and reserve a chronological holdout for the final score.",
+      "Compare with category-level and recent-price baselines, then report errors by price band and product category.",
+    ],
+    links: [
+      { label: "Live demo", href: "https://supply-chain-price-prediction.vercel.app" },
+      { label: "Code", href: procurementRepo },
+      { label: "Architecture write-up", href: `${procurementRepo}#architecture` },
+    ],
+  },
+  "oci-prompt-playground": {
+    problem: [
+      "The playground is for developers and learners trying prompts against Oracle Cloud Infrastructure Generative AI. It puts the prompt, generation controls, and output in one interface so small changes are easy to try and inspect.",
+    ],
+    architecture: {
+      description: "The public Streamlit app sends the prompt, mode, and temperature to a Python backend. The backend calls OCI Generative AI and returns output for the app to display.",
+      flows: [{ label: "Prompt execution", steps: ["Prompt, mode, temperature", "Streamlit UI → Flask API", "OCI Generative AI", "Response displayed in UI"] }],
+    },
+    decisions: [
+      { label: "Expose generation settings", text: "The interface lets users rerun prompts with an adjustable temperature and inspect the response interactively." },
+      { label: "Separate interface and inference", text: "Streamlit handles input and output, with backend calls made through an HTTP interface.", todo: "Document the alternative considered and why this architecture was chosen." },
+    ],
+    evaluation: {
+      dataset: { todo: "Add the prompt suite, tasks, and expected outcomes." },
+      metrics: { todo: "Define any measured metrics, such as output rubric scores, token use, and end-to-end latency." },
+      method: { todo: "Document model versions, prompt variants, repeat counts, and how comparisons were scored." },
+      results: { todo: "Add observed results. Confirm whether any agent workflows or token-efficiency comparisons were actually tested." },
+    },
+    outcome: { text: "The repository provides a runnable playground for submitting prompts and inspecting OCI model responses." },
+    limitations: { text: "The code handles backend unavailability and request failures in the UI. The public materials support describing an interactive playground.", todo: "Add an observed failure example and any limits confirmed by testing." },
+    next: [
+      "Save prompts and settings with outputs so runs can be repeated and compared.",
+      "Use a small fixed prompt suite to compare response quality, token use, and latency.",
+    ],
+    links: [
+      { label: "Code", href: ociRepo },
+      { label: "Project README", href: `${ociRepo}#readme` },
+    ],
+    linksTodo: "Add a working public demo URL. The previous demo returned 404.",
+  },
+  mirage: {
+    problem: [
+      "Mirage was a team prototype for artists and other image owners concerned about unauthorized training on their work. It explores whether an image can be modified while preserving visual fidelity, and how ownership and storage could be recorded.",
+    ],
+    architecture: {
+      description: "The documented pipeline processes the uploaded image, adds a watermark, and has a storage branch for the encrypted artifact and its ownership record.",
+      flows: [
+        { label: "Image processing", steps: ["Uploaded image", "Image perturbation", "Watermarking", "Modified image"] },
+        { label: "Storage and records", steps: ["Modified image", "Encryption", "IPFS storage", "Testnet ownership record"] },
+      ],
+      todo: "Identify which modules you personally implemented and which flow was deployed in the public demo.",
+    },
+    decisions: [
+      { label: "Measure image fidelity", text: "The paper uses PSNR to compare original and marked images. This gives a fidelity measure, while downstream model behavior needs its own evaluation." },
+      { label: "Use storage and recordkeeping for different jobs", text: "The team used IPFS for files and a testnet contract for records.", todo: "Document the alternatives the team considered and why it chose these services." },
+    ],
+    evaluation: {
+      dataset: { todo: "Provide the image count, sources, licensing, and evaluation split." },
+      metrics: { text: "PSNR expresses pixel-level fidelity in decibels. Higher values indicate less pixel error for images compared under the same settings." },
+      method: { text: "The paper compares original and marked images.", todo: "Identify which pipeline step each reported run measured and provide the configuration and any downstream model evaluation protocol." },
+      results: { todo: "Reconcile the former demo’s 36.33 dB with the paper’s 38 dB average and its separate exceeding-40 dB statement. Supply the artifacts and conditions behind each result." },
+    },
+    outcome: { text: "The team produced a prototype and a paper documenting the image-processing and ownership-record workflows." },
+    limitations: { text: "PSNR cannot establish whether protected images change model training outcomes. Unpinning a file cannot revoke copies someone already holds.", todo: "Add an observed failure case and verify what the prototype demonstrated about model behavior and access control." },
+    next: [
+      "Define a reproducible dataset and independently measure fidelity and downstream effects.",
+      "Evaluate the prototype’s access controls against a documented threat model.",
+    ],
+    links: [
+      { label: "Live demo", href: "https://mirage-ai.vercel.app" },
+      { label: "Code", href: mirageRepo },
+      { label: "Research write-up", href: "/research" },
+    ],
+  },
+}
+
+export function getProject(slug: string) {
+  const summary = projects.find((project) => project.slug === slug)
+  return summary ? { ...summary, study: caseStudies[summary.slug] } : undefined
+}

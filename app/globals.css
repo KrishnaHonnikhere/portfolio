@@ -415,3 +415,53 @@ main:focus { outline: none; }
   .resume .tags { gap: 0 0.3rem; }
   .resume .tags li { padding: 0; border: none; background: none; font: inherit; }
 }
+
+.case-study-tags { margin-top: 1rem; }
+
+.case-nav {
+  margin-top: 1.5rem;
+  padding-block: 0.7rem;
+  border-block: 1px solid var(--line);
+}
+.case-nav ul, .case-evidence { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.case-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-decoration: underline;
+}
+.case-nav a:hover { color: var(--accent); }
+
+.architecture-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.9rem;
+  margin-top: 1.05rem;
+}
+.architecture-flow {
+  justify-items: center;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 1.45rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+}
+.architecture-flow figcaption {
+  font-size: 1rem;
+  font-weight: 650;
+  margin-bottom: 0.75rem;
+  text-align: center;
+}
+.architecture-flow svg { max-width: 20rem; width: 100%; margin-inline: auto; }
+.architecture-flow rect { fill: var(--surface-subtle); stroke: var(--line); }
+.architecture-flow text { fill: var(--ink); font-size: 15px; font-weight: 550; }
+.architecture-flow path { stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.case-list { display: grid; gap: 0.7rem; }
+.case-list > div { border-top: 1px solid var(--line); padding-top: 0.65rem; }
+.case-list dt { font-weight: 660; }
+.case-list dd { margin-top: 0.16rem; }
+.case-evidence { margin-top: 0.8rem; }
+.case-next { list-style: disc; padding-left: 1.2rem; }
+.case-next li + li { margin-top: 0.35rem; }

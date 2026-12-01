@@ -75,11 +75,44 @@ export interface Credential {
   image: { src: string; width: number; height: number }
 }
 
+export type ProjectSlug = "sentio-bot" | "procurement-price-intelligence" | "oci-prompt-playground" | "mirage"
+
 export interface ProjectSummary {
-  slug: string
+  slug: ProjectSlug
   title: string
   specialty: string
   description: string
   stack: readonly string[]
   image: { src: string; alt: string }
+}
+
+export interface ArchitectureFlow {
+  label: string
+  steps: readonly string[]
+}
+
+export interface Decision extends ContentNote {
+  label: string
+}
+
+export interface CaseStudy {
+  problem: readonly string[]
+  architecture: {
+    description: string
+    flows: readonly ArchitectureFlow[]
+    todo?: string
+  }
+  decisions: readonly Decision[]
+  evaluation: {
+    dataset: ContentNote
+    metrics: ContentNote
+    method: ContentNote
+    results: ContentNote
+    evidence?: readonly LinkItem[]
+  }
+  outcome: ContentNote
+  limitations: ContentNote
+  next: readonly string[]
+  links: readonly LinkItem[]
+  linksTodo?: string
 }
