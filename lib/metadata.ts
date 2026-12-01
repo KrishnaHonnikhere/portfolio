@@ -11,7 +11,6 @@ interface PublicPage extends PageContent {
 
 export const sitePages = {
   home: { ...pages.home, key: "home", path: "/" },
-  about: { ...pages.about, key: "about", path: "/about" },
   resume: { ...pages.resume, key: "resume", path: "/resume" },
   notes: { ...pages.notes, key: "notes", path: "/notes" },
   research: { ...pages.research, key: "research", path: "/research" },

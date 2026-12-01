@@ -20,6 +20,7 @@ export interface Profile {
   location: string
   headline: string
   summary: string
+  resumeSummary: string
   email: string
   links: readonly LinkItem[]
   portrait: { src: string; width: number; height: number }
@@ -29,6 +30,7 @@ export interface ProductionProject {
   name: string
   contribution: string
   outcome: ContentNote
+  href?: string
 }
 
 export interface Position {
@@ -75,7 +77,7 @@ export interface Credential {
   image: { src: string; width: number; height: number }
 }
 
-export type ProjectSlug = "sentio-bot" | "procurement-price-intelligence" | "oci-prompt-playground" | "mirage"
+export type ProjectSlug = "sentio-bot" | "procurement-price-intelligence" | "amazonhelp-llm-observability" | "mirage"
 
 export interface ProjectSummary {
   slug: ProjectSlug
@@ -84,6 +86,7 @@ export interface ProjectSummary {
   description: string
   stack: readonly string[]
   image: { src: string; alt: string }
+  links: readonly LinkItem[]
 }
 
 export interface ArchitectureFlow {

@@ -1,10 +1,7 @@
-import { projects } from "./projects"
+import { projectRepos, projects } from "./projects"
 import type { CaseStudy, ProjectSlug } from "./types"
 
-const sentioRepo = "https://github.com/KrishnaHonnikhere/sentiobot-rag-assistant"
-const procurementRepo = "https://github.com/KrishnaHonnikhere/AI-Procurement-Price-Intelligence-Platform"
-const ociRepo = "https://github.com/KrishnaHonnikhere/oci-prompt-playground"
-const mirageRepo = "https://github.com/KrishnaHonnikhere/Mirage"
+const { sentio, procurement, amazonHelp } = projectRepos
 
 export const caseStudies: Readonly<Record<ProjectSlug, CaseStudy>> = {
   "sentio-bot": {
@@ -28,7 +25,7 @@ export const caseStudies: Readonly<Record<ProjectSlug, CaseStudy>> = {
       metrics: { text: "Hit@k is the share of queries with at least one labeled relevant result in the first k returns. Answer correctness and faithfulness require separate checks." },
       method: { text: "The notebook retrieves and displays the top five Chroma results for manual inspection.", todo: "Confirm benchmark k, hit criteria, retriever configuration, and the labels or rubric for answer accuracy and hallucinations." },
       results: { todo: "Provide the run or labeled results behind the earlier 98% retrieval hit-rate claim and distinguish it from the smoke test. Verify the prior résumé’s accuracy and hallucination figures before reusing them." },
-      evidence: [{ label: "Public retrieval notebook", href: `${sentioRepo}/blob/main/notebooks/retrieval-testing.ipynb` }],
+      evidence: [{ label: "Public retrieval notebook", href: `${sentio}/blob/main/notebooks/retrieval-testing.ipynb` }],
     },
     outcome: { text: "The prototype can retrieve technical documentation and answer follow-up questions with the retrieved sections as context." },
     limitations: { text: "The initial retrieval setup lost context where it split structured content and surfaced irrelevant passages for detailed queries. The documented pipeline is text-only, so diagrams in manuals remain a gap.", todo: "Add a failure example and how often it occurred with the final retriever." },
@@ -36,10 +33,7 @@ export const caseStudies: Readonly<Record<ProjectSlug, CaseStudy>> = {
       "Create a labeled question set and compare vector-only, hybrid, and hybrid-plus-query-expansion retrieval.",
       "Score answer faithfulness separately and highlight the source passage supporting each answer.",
     ],
-    links: [
-      { label: "Code", href: sentioRepo },
-      { label: "Related write-up", href: "https://nexora-sentiobot.hashnode.dev/the-agentic-gauntlet-from-amnesia-to-autonomy-in-llm-chatbots" },
-    ],
+    links: [],
     linksTodo: "Add a working public demo URL. The previous demo returned 404.",
   },
   "procurement-price-intelligence": {
@@ -63,9 +57,9 @@ export const caseStudies: Readonly<Record<ProjectSlug, CaseStudy>> = {
       method: { text: "The script uses a random 80/20 train-test split, tunes on the training split with five-fold cross-validation, and evaluates back-transformed unit prices after target clipping. It also uses the held-out RMSE to select the regressor." },
       results: { text: "Recomputing from the committed prediction export gives R² 0.852 and RMSE 26.38 price units across 1,680 rows. These are results for that export." },
       evidence: [
-        { label: "Training script", href: `${procurementRepo}/blob/main/backend/ml/train_model.py` },
-        { label: "Prediction export", href: `${procurementRepo}/blob/main/data/test_predictions.csv` },
-        { label: "Actual vs. predicted plot", href: `${procurementRepo}/blob/main/notebooks/actual_vs_predicted.png` },
+        { label: "Training script", href: `${procurement}/blob/main/backend/ml/train_model.py` },
+        { label: "Prediction export", href: `${procurement}/blob/main/data/test_predictions.csv` },
+        { label: "Actual vs. predicted plot", href: `${procurement}/blob/main/notebooks/actual_vs_predicted.png` },
       ],
     },
     outcome: { text: "The public frontend exposes the prediction workflow and market guidance as separate actions." },
@@ -75,40 +69,41 @@ export const caseStudies: Readonly<Record<ProjectSlug, CaseStudy>> = {
       "Compare with category-level and recent-price baselines, then report errors by price band and product category.",
     ],
     links: [
-      { label: "Live demo", href: "https://supply-chain-price-prediction.vercel.app" },
-      { label: "Code", href: procurementRepo },
-      { label: "Architecture write-up", href: `${procurementRepo}#architecture` },
+      { label: "Architecture write-up", href: `${procurement}#architecture` },
     ],
   },
-  "oci-prompt-playground": {
+  "amazonhelp-llm-observability": {
     problem: [
-      "The playground is for developers and learners trying prompts against Oracle Cloud Infrastructure Generative AI. It puts the prompt, generation controls, and output in one interface so small changes are easy to try and inspect.",
+      "A support reply alone gives operators little visibility into why an assistant answered, asked a follow-up question, or escalated. AmazonHelp is an independent prototype that puts the customer thread and the execution trace side by side so operators can inspect each decision.",
     ],
     architecture: {
-      description: "The public Streamlit app sends the prompt, mode, and temperature to a Python backend. The backend calls OCI Generative AI and returns output for the app to display.",
-      flows: [{ label: "Prompt execution", steps: ["Prompt, mode, temperature", "Streamlit UI → Flask API", "OCI Generative AI", "Response displayed in UI"] }],
+      description: "A Next.js workspace sends the customer message to FastAPI. Groq classifies intent, Gemini embeds the request, local cosine search finds historical replies, and Cohere reranks candidates. Routing rules decide whether to draft a Gemini reply, ask for an order ID, or escalate. The same API response carries spans and evidence to the inspector.",
+      flows: [
+        { label: "Support request", steps: ["Customer message", "Intent and retrieval", "Rerank historical replies", "Answer, clarify, or escalate"] },
+        { label: "Execution inspection", steps: ["Instrumented pipeline stages", "Spans and retrieved evidence", "Route, quality, and latency", "Execution inspector"] },
+      ],
     },
     decisions: [
-      { label: "Expose generation settings", text: "The interface lets users rerun prompts with an adjustable temperature and inspect the response interactively." },
-      { label: "Separate interface and inference", text: "Streamlit handles input and output, with backend calls made through an HTTP interface.", todo: "Document the alternative considered and why this architecture was chosen." },
+      { label: "Use explicit routing rules", text: "Order-ID requirements and high-risk cases can trigger clarification or escalation before any generative reply is drafted. This makes the routing policy inspectable." },
+      { label: "Show the work that actually ran", text: "Each instrumented stage records an execution span. The inspector exposes the route, observed latency, and retrieved evidence for the request." },
     ],
     evaluation: {
-      dataset: { todo: "Add the prompt suite, tasks, and expected outcomes." },
-      metrics: { todo: "Define any measured metrics, such as output rubric scores, token use, and end-to-end latency." },
-      method: { todo: "Document model versions, prompt variants, repeat counts, and how comparisons were scored." },
-      results: { todo: "Add observed results. Confirm whether any agent workflows or token-efficiency comparisons were actually tested." },
+      dataset: { text: "The published round-one export contains 250 labeled customer-support examples with expected intents and routes." },
+      metrics: { text: "Intent and route accuracy are exact matches against the corresponding labels. Escalation recall is the fraction of examples labeled for escalation that the policy correctly escalated." },
+      method: { text: "The offline script retrieves lexically and runs the routing rules with a fixed classifier input. This isolates a routing baseline from the live embeddings, classifier, reranker, and reply generator." },
+      results: { text: "The published lexical run reports 43.2% route accuracy, 57.6% intent accuracy, and 99.1% escalation recall." },
+      evidence: [
+        { label: "Evaluation script", href: `${amazonHelp}/blob/main/scripts/eval_rag_routes.py` },
+        { label: "Published evaluation summary", href: `${amazonHelp}/blob/main/data/eval/rag_round1_summary.csv` },
+      ],
     },
-    outcome: { text: "The repository provides a runnable playground for submitting prompts and inspecting OCI model responses." },
-    limitations: { text: "The code handles backend unavailability and request failures in the UI. The public materials support describing an interactive playground.", todo: "Add an observed failure example and any limits confirmed by testing." },
+    outcome: { text: "The public demo combines a customer thread with an inspector for the route, intent, trace, evidence, quality checks, and latency." },
+    limitations: { text: "The round-one export includes examples labeled for an automated response that were escalated because retrieval found no close historical match.", todo: "Add comparable results for the live semantic retrieval pipeline and evaluate generated replies separately." },
     next: [
-      "Save prompts and settings with outputs so runs can be repeated and compared.",
-      "Use a small fixed prompt suite to compare response quality, token use, and latency.",
+      "Compare lexical and semantic retrieval on the same labeled set and break down where the routing decisions differ.",
+      "Track unnecessary escalations alongside missed escalations and evaluate grounding and latency for generated replies.",
     ],
-    links: [
-      { label: "Code", href: ociRepo },
-      { label: "Project README", href: `${ociRepo}#readme` },
-    ],
-    linksTodo: "Add a working public demo URL. The previous demo returned 404.",
+    links: [{ label: "Architecture write-up", href: `${amazonHelp}#architecture` }],
   },
   mirage: {
     problem: [
@@ -139,8 +134,6 @@ export const caseStudies: Readonly<Record<ProjectSlug, CaseStudy>> = {
       "Evaluate the prototype’s access controls against a documented threat model.",
     ],
     links: [
-      { label: "Live demo", href: "https://mirage-ai.vercel.app" },
-      { label: "Code", href: mirageRepo },
       { label: "Research write-up", href: "/research" },
     ],
   },

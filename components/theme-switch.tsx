@@ -8,7 +8,7 @@ const subscribe = () => () => {}
 
 export function SiteTheme({ children }: { children: ReactNode }) {
   return (
-    <ThemeProvider attribute="data-theme" defaultTheme="system" disableTransitionOnChange>
+      <ThemeProvider attribute="data-theme" defaultTheme="light" disableTransitionOnChange>
       {children}
     </ThemeProvider>
   )
@@ -23,7 +23,7 @@ export function ThemeSwitch() {
     <button
       className="theme-switch"
       type="button"
-      aria-label="Dark mode"
+      aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={mounted && dark}
       disabled={!mounted}
       onClick={() => setTheme(dark ? "light" : "dark")}

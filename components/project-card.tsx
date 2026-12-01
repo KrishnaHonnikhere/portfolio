@@ -23,6 +23,13 @@ export function ProjectCard({ project }: { project: ProjectSummary }) {
           <span className="project-action">Read case study</span>
         </div>
       </Link>
+      <ul className="project-resources">
+        {project.links.map(({ label, href }) => (
+          <li key={href}>
+            <a className="text-link" href={href} aria-label={`${label} for ${project.title}`}>{label}</a>
+          </li>
+        ))}
+      </ul>
     </article>
   )
 }

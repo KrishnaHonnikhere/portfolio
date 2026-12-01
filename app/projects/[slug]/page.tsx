@@ -103,7 +103,7 @@ export default async function ProjectCaseStudy({ params }: Props) {
       <section id="links" className="reading-section">
         <h2>Links</h2>
         <ul className="case-evidence">
-          {study.links.map(({ href, label }) => (
+          {[...project.links, ...study.links].map(({ href, label }) => (
             <li key={href}>
               {href.startsWith("/") ? <Link className="text-link" href={href}>{label}</Link> : <a className="text-link" href={href}>{label}</a>}
             </li>

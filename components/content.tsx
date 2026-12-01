@@ -44,7 +44,7 @@ export function WritingList({ entries }: { entries: readonly WritingEntry[] }) {
   return (
     <ul className="writing-list">
       {entries.map(({ slug, title, publication, description, link, todo }) => (
-        <li key={slug}>
+        <li className="writing-card" key={slug}>
           <p className="eyebrow">{publication}</p>
           <h3>
             {link ? (
