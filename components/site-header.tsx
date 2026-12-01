@@ -16,13 +16,12 @@ type NavTheme = "hero" | "light" | "contact"
 
 export function SiteHeader({ dark = false }: { dark?: boolean }) {
   const pathname = usePathname()
-  const [navTheme, setNavTheme] = useState<NavTheme>(dark ? "hero" : "light")
+  const [homeTheme, setNavTheme] = useState<NavTheme>(dark ? "hero" : "light")
+
+  const navTheme = pathname === "/" ? homeTheme : "light"
 
   useEffect(() => {
-    if (pathname !== "/") {
-      setNavTheme("light")
-      return
-    }
+    if (pathname !== "/") return
 
     const intro = document.getElementById("intro")
     const work = document.getElementById("work")

@@ -99,7 +99,7 @@ export function AboutPage() {
 
           <AboutBlock title="My Toolkit">
             <div className="flex flex-wrap gap-x-5 gap-y-4">
-              {skills.map(([skill, icon, color]) => (
+              {skills.map(([skill]) => (
                 <a
                   key={skill}
                   href={`${site.github}/search?q=${encodeURIComponent(skill)}&type=repositories`}
@@ -107,13 +107,6 @@ export function AboutPage() {
                   rel="noreferrer"
                   className="skill-pill group inline-flex items-center gap-2.5 rounded-full border border-border bg-card/70 px-3.5 py-2 text-sm transition hover:text-primary"
                 >
-                  <span className="flex size-5 items-center justify-center">
-                    {icon ? (
-                      <img src={`https://cdn.simpleicons.org/${icon}/${color}`} alt="" className="size-full object-contain" />
-                    ) : (
-                      <span className="font-mono text-[9px] font-semibold text-primary">AI</span>
-                    )}
-                  </span>
                   {skill}
                 </a>
               ))}

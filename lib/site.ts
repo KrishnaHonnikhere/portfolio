@@ -8,6 +8,6 @@ export const site = {
   linkedin: "https://linkedin.com/in/krishna-h-AIML",
   resume: "/resume",
   youtube: "https://www.youtube.com/@KrishnaH-AIML",
-  portrait: "/portfolio_image-removebg-preview.jpg",
+  portrait: "/krishna_professional.jpg",
   location: "Bengaluru, KA",
 } as const
