@@ -1,32 +1,43 @@
+import type { Metadata } from "next"
+import Image from "next/image"
+import Link from "next/link"
 import { notFound } from "next/navigation"
-import { DocumentViewer } from "@/components/document-viewer"
-import { certifications, getCertification } from "@/lib/portfolio-data"
+import { PageIntro } from "@/components/content"
+import { credentials, getCredential } from "@/lib/content/credentials"
+
+type Props = { params: Promise<{ slug: string }> }
+
+export const dynamicParams = false
 
 export function generateStaticParams() {
-  return certifications.map((cert) => ({ slug: cert.slug }))
+  return credentials.map(({ slug }) => ({ slug }))
 }
 
-export default async function CertificationDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>
-}) {
-  const { slug } = await params
-  const cert = getCertification(slug)
-  if (!cert) notFound()
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const credential = getCredential((await params).slug)
+  if (!credential) notFound()
+  return { title: credential.title, description: credential.description }
+}
 
-  const fileName = cert.image.split("/").pop() ?? "certificate.png"
+export default async function CertificationPage({ params }: Props) {
+  const credential = getCredential((await params).slug)
+  if (!credential) notFound()
 
   return (
-    <DocumentViewer
-      backHref="/certifications"
-      backLabel="Back to certifications"
-      eyebrow={cert.tag}
-      title={cert.title}
-      description={`${cert.description} Issued by ${cert.issuer}.`}
-      src={cert.image}
-      downloadName={fileName}
-      kind="image"
-    />
+    <div className="reading-shell page-content">
+      <Link className="text-link back-link" href="/certifications">All certifications</Link>
+      <PageIntro title={credential.title} description={credential.description} eyebrow={credential.issuer} />
+      <p className="muted">{credential.category}</p>
+      <div className="actions">
+        <a className="button button-secondary" href={credential.image.src} download>Download certificate</a>
+      </div>
+      <figure className="credential-image">
+        <Image
+          {...credential.image}
+          alt={`${credential.title} certificate issued to Krishna H`}
+          sizes="(min-width: 54rem) 800px, calc(100vw - 3rem)"
+        />
+      </figure>
+    </div>
   )
 }

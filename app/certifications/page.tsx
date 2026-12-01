@@ -1,34 +1,46 @@
-import { PageShell } from "@/components/page-shell"
-import { CollectionPageIntro, GlossyCollectionGrid } from "@/components/glossy-collection"
-import { certifications } from "@/lib/portfolio-data"
+import Link from "next/link"
+import { PageIntro } from "@/components/content"
+import { credentials } from "@/lib/content/credentials"
+import { pages } from "@/lib/content/profile"
+
+export const metadata = pages.certifications
 
 export default function CertificationsPage() {
-  const items = certifications.map((cert) => ({
-    title: cert.title,
-    tag: `${cert.tag} · ${cert.issuer}`,
-    description: cert.description,
-    image: cert.image,
-    href: `/certifications/${cert.slug}`,
-    wide: cert.wide,
-    cta: "View certificate",
-  }))
+  const featured = credentials.filter(({ category }) => category === "Specialization" || category === "Professional certification")
+  const training = credentials.filter(({ category }) => category === "Training")
+  const simulations = credentials.filter(({ category }) => category === "Job simulation")
 
   return (
-    <PageShell>
-      <CollectionPageIntro
-        backHref="/about"
-        backLabel="Back to about"
-        eyebrow="Credentials"
-        title="Verified Certifications"
-        description="Cloud, retrieval, automation, and applied research credentials — opened inside the portfolio with download support."
-      />
-      <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 lg:px-10">
-        <GlossyCollectionGrid
-          items={items}
-          hintDesktop="Hover a certificate to preview it, then open the full credential."
-          hintMobile="Tap a certificate to open it inside the portfolio."
-        />
+    <div className="shell page-content">
+      <PageIntro title="Certifications" description="Credentials in retrieval-augmented generation and cloud GenAI, plus related training." />
+      <section className="reading-section">
+        <h2>Featured credentials</h2>
+        <div className="credential-grid">
+          {featured.map(({ slug, title, issuer, description }) => (
+            <article className="credential-card" key={slug}>
+              <p className="eyebrow">{issuer}</p>
+              <h3><Link href={`/certifications/${slug}`}>{title}</Link></h3>
+              <p className="muted">{description}</p>
+            </article>
+          ))}
+        </div>
       </section>
-    </PageShell>
+      <section className="reading-section">
+        <h2>Training</h2>
+        <ul className="credential-list">
+          {training.map(({ slug, title, issuer }) => (
+            <li key={slug}><Link href={`/certifications/${slug}`}>{title}</Link><span>{issuer}</span></li>
+          ))}
+        </ul>
+      </section>
+      <section className="reading-section">
+        <h2>Job simulations</h2>
+        <ul className="credential-list">
+          {simulations.map(({ slug, title, issuer }) => (
+            <li key={slug}><Link href={`/certifications/${slug}`}>{title}</Link><span>{issuer}</span></li>
+          ))}
+        </ul>
+      </section>
+    </div>
   )
 }

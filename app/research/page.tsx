@@ -1,16 +1,23 @@
-import { DocumentViewer } from "@/components/document-viewer"
+import Link from "next/link"
+import { PageIntro } from "@/components/content"
+import { pages } from "@/lib/content/profile"
+import { research, researchDocument } from "@/lib/content/writing"
+
+export const metadata = pages.research
 
 export default function ResearchPage() {
   return (
-    <DocumentViewer
-      backHref="/about"
-      backLabel="Back to about"
-      eyebrow="Technical paper"
-      title="AI Image Protection Using Data Poisoning"
-      description="A study on adversarial machine learning and protecting digital assets using blockchain-secured PSNR methodologies."
-      src="/research_paper.pdf"
-      downloadName="Krishna_H_Research_Paper.pdf"
-      kind="pdf"
-    />
+    <div className="reading-shell page-content">
+      <Link className="text-link back-link" href="/notes">All writing</Link>
+      <PageIntro title={research.title} description={research.description} eyebrow={research.publication} />
+      <div className="actions">
+        <a className="button button-primary" href={researchDocument.pdf}>Open paper (PDF)</a>
+        <a className="button button-secondary" href={researchDocument.pdf} download>Download paper</a>
+      </div>
+      <section className="reading-section prose">
+        <h2>Research summary</h2>
+        {researchDocument.summary.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </section>
+    </div>
   )
 }
