@@ -8,8 +8,8 @@ export default function Icon() {
     (
       <div style={{
         width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center",
-        background: "#194a37", color: "#ffffff", fontWeight: 700, fontSize: 39, borderRadius: 13,
-      }}>K</div>
+        background: "#194a37", color: "#f8f9f5", fontWeight: 700, fontSize: 27, letterSpacing: -2, borderRadius: 13,
+      }}>KH</div>
     ),
     size,
   )
